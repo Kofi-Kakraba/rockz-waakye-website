@@ -7,7 +7,15 @@ const catalog = [
   { id: "b", name: "Cake", priceCents: 900, available: true },
   { id: "c", name: "Figs", priceCents: 1000, available: false },
 ]
-const settings = { ...seedSettings, deliveryFeeCents: 350, deliveryMinimumCents: 2500 }
+// Pricing rules are independent of whichever fulfilment the restaurant has on.
+const settings = {
+  ...seedSettings,
+  orderingEnabled: true,
+  pickupEnabled: true,
+  deliveryEnabled: true,
+  deliveryFeeCents: 350,
+  deliveryMinimumCents: 2500,
+}
 
 describe("priceOrder", () => {
   it("prices from the catalog, not the client", () => {
