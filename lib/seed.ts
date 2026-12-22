@@ -5,10 +5,13 @@ import { restaurant } from "@/restaurant.config"
  * Demo Mode content. It is also what "Import sample menu" copies into Supabase
  * the first time a production database is connected.
  *
- * DEMO DRAFT: names, prices, descriptions, allergens and dietary labels below
- * are placeholders for the first draft. The owner must confirm every one of
- * them (allergens especially) before real customers see them.
- * Prices are in pesewas: 4500 = GH₵45.00.
+ * DEMO DRAFT: the dish names, descriptions, allergens and dietary labels below
+ * are a first draft and the owner must confirm every one of them (allergens
+ * especially) before real customers see them.
+ *
+ * Prices are deliberately 0, which the storefront shows as "Price on request"
+ * and routes to the kitchen's phone. Set real pesewa amounts here (4500 =
+ * GH₵45.00) once the owner confirms the menu.
  */
 
 export const seedSettings: Settings = restaurant.settings
@@ -28,7 +31,7 @@ export const seedDishes: Dish[] = [
     tagline: "Gari, shito, wele, egg and fried fish",
     description:
       "The full plate: rice and beans with gari, shito, wele, a boiled egg, spaghetti and a piece of fried fish.",
-    priceCents: 4500,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele", "Egg", "Spaghetti", "Fried fish"],
@@ -46,7 +49,7 @@ export const seedDishes: Dish[] = [
     name: "Waakye with Chicken",
     tagline: "Grilled chicken on the full plate",
     description: "Our waakye plate with gari, shito, wele, egg and a piece of grilled chicken.",
-    priceCents: 5000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele", "Egg", "Chicken"],
@@ -64,7 +67,7 @@ export const seedDishes: Dish[] = [
     name: "Waakye with Beef",
     tagline: "Slow-cooked beef, extra shito",
     description: "Waakye with gari, shito, wele, egg and tender beef cooked in our pepper sauce.",
-    priceCents: 5000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele", "Egg", "Beef"],
@@ -82,7 +85,7 @@ export const seedDishes: Dish[] = [
     name: "Waakye with Fish",
     tagline: "Fried fish, gari and shito",
     description: "Waakye with gari, shito, wele, egg and fried fish.",
-    priceCents: 4500,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele", "Egg", "Fried fish"],
@@ -100,7 +103,7 @@ export const seedDishes: Dish[] = [
     name: "Plain Waakye",
     tagline: "Rice, beans, gari and shito",
     description: "A simple plate of rice and beans with gari and shito. Add any side you like.",
-    priceCents: 3000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito"],
@@ -118,7 +121,7 @@ export const seedDishes: Dish[] = [
     name: "Extra egg",
     tagline: "Boiled, peeled and ready",
     description: "One boiled egg to add to your plate.",
-    priceCents: 500,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Egg"],
@@ -136,7 +139,7 @@ export const seedDishes: Dish[] = [
     name: "Wele",
     tagline: "Cow skin, cooked soft in pepper",
     description: "A generous portion of wele cooked soft in our pepper sauce.",
-    priceCents: 1000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Cow skin", "Pepper", "Onion"],
@@ -154,7 +157,7 @@ export const seedDishes: Dish[] = [
     name: "Fried fish",
     tagline: "Crisp outside, soft inside",
     description: "A piece of fish fried to order.",
-    priceCents: 1500,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Fish", "Spices"],
@@ -172,7 +175,7 @@ export const seedDishes: Dish[] = [
     name: "Spaghetti",
     tagline: "Waakye-style, cooked in tomato",
     description: "Spaghetti cooked in a light tomato sauce, the way it is served with waakye.",
-    priceCents: 1500,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Spaghetti", "Tomato", "Onion"],
@@ -190,7 +193,7 @@ export const seedDishes: Dish[] = [
     name: "Kelewele",
     tagline: "Spiced fried plantain",
     description: "Ripe plantain fried with ginger, pepper and spices.",
-    priceCents: 1000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Plantain", "Ginger", "Pepper", "Spices"],
@@ -208,7 +211,7 @@ export const seedDishes: Dish[] = [
     name: "Sobolo",
     tagline: "Chilled hibiscus, lightly spiced",
     description: "House-made hibiscus drink with ginger and a little pineapple, served cold.",
-    priceCents: 1000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Hibiscus", "Ginger", "Pineapple"],
@@ -226,7 +229,7 @@ export const seedDishes: Dish[] = [
     name: "Bottled water",
     tagline: "500ml, chilled",
     description: "A chilled bottle of water.",
-    priceCents: 300,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Water"],
@@ -245,7 +248,7 @@ export const seedDishes: Dish[] = [
     tagline: "Five waakye plates, packed to go",
     description:
       "Five waakye plates with gari, shito, wele and egg, packed in covered trays for the office. Call us to choose the proteins.",
-    priceCents: 20000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele", "Egg"],
@@ -264,7 +267,7 @@ export const seedDishes: Dish[] = [
     tagline: "Serves about six",
     description:
       "A pot of waakye with gari, shito and wele on the side, enough for about six people. Please order a day ahead.",
-    priceCents: 28000,
+    priceCents: 0,
     imageUrl: null,
     imageAlt: "",
     ingredients: ["Rice", "Beans", "Gari", "Shito", "Wele"],
