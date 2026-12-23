@@ -122,7 +122,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
           </div>
           )}
 
-          <div className="mt-8 flex items-center gap-3 border-t border-line pt-6 md:mt-auto">
+          <div className="sticky bottom-0 z-10 -mx-6 mt-8 flex items-center gap-3 border-t border-line bg-paper px-6 pt-6 pb-6 sm:-mx-8 sm:px-8 md:mt-auto">
             {onRequest ? (
               <a
                 href={askUrl}

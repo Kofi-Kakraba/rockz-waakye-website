@@ -215,6 +215,11 @@ function MenuRow({ dish }: { dish: Dish }) {
             {!dish.available && !onRequest ? (
               <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Sold out</span>
             ) : null}
+            {dish.extras?.length ? (
+              <span className="rounded-full bg-bone px-2 py-0.5 text-xs font-semibold text-ink-soft">
+                {dish.extras.length} add-on{dish.extras.length === 1 ? "" : "s"}
+              </span>
+            ) : null}
             {dish.dietary.map((t) => (
               <abbr
                 key={t}
