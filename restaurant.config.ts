@@ -63,7 +63,7 @@ export const restaurant: RestaurantConfig = {
         alt: "Waakye served in a banana leaf with boiled egg and shito at Rockz Waakye",
       },
     ],
-    og: { url: "/images/rockz/og.jpg", width: 1200, height: 630 },
+    og: { url: "/images/rockz/og-waakye.jpg", width: 1200, height: 630 },
   },
   storyStats: [
     { value: "2009", label: "opened as Rockstone's Office" },
