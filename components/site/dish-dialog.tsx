@@ -83,7 +83,13 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
 
           {extras.length && !onRequest ? (
             <div className="mt-6">
-              <h3 className="eyebrow text-ink-soft">Add extras</h3>
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-action">
+                <span className="grid size-5 place-items-center rounded-full bg-action text-on-action">
+                  <Plus className="size-3.5" aria-hidden />
+                </span>
+                Add extras
+                <span className="text-xs font-medium text-ink-soft">optional</span>
+              </h3>
               <ul className="mt-3 grid gap-2">
                 {extras.map((extra) => {
                   const checked = selected.includes(extra.id)
@@ -92,14 +98,14 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                       <label
                         className={cn(
                           "flex cursor-pointer items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[0.9375rem] transition",
-                          checked ? "bg-brand/10 ring-1 ring-brand/40" : "ring-1 ring-ink/10 hover:bg-ink/[0.03]",
+                          checked ? "bg-action/10 ring-1 ring-action/50" : "ring-1 ring-ink/10 hover:bg-ink/[0.03]",
                         )}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleExtra(extra.id)}
-                          className="size-4 accent-[var(--brand)]"
+                          className="size-4 accent-[var(--action)]"
                         />
                         <span className="flex-1">{extra.name}</span>
                         <span className="tabular text-ink-soft">+{fmt(extra.priceCents)}</span>
@@ -128,7 +134,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                 href={askUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
               >
                 Call to ask
               </a>
@@ -163,9 +169,12 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                     add(dish, qty, selected)
                     onDone()
                   }}
-                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
                 >
-                  <span>Add to order</span>
+                  <span>
+                    <span className="sm:hidden">Add</span>
+                    <span className="hidden sm:inline">Add to order</span>
+                  </span>
                   <span>{fmt(unitCents * qty)}</span>
                 </button>
               </>
@@ -173,7 +182,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
               dish.available ? (
                 <a
                   href="#menu"
-                  className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+                  className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
                 >
                   See the menu
                 </a>

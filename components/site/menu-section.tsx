@@ -97,7 +97,7 @@ export function MenuSection() {
                 aria-current={active === g.id ? "true" : undefined}
                 className={cn(
                   "relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1",
-                  active === g.id ? "bg-ink text-paper" : "text-ink/75 hover:bg-ink/5 hover:text-ink",
+                  active === g.id ? "bg-action text-on-action" : "text-ink/75 hover:bg-action/10 hover:text-ink",
                 )}
               >
                 {g.name}
@@ -114,7 +114,7 @@ export function MenuSection() {
                   onClick={() => setFilter((f) => (f === t ? null : t))}
                   className={cn(
                     "relative rounded-full px-3 py-1.5 text-[0.8125rem] font-medium ring-1 transition pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
-                    filter === t ? "bg-moss text-moss-ink ring-moss" : "text-ink-soft ring-ink/15 hover:text-ink",
+                    filter === t ? "bg-action text-on-action ring-action" : "text-ink-soft ring-ink/15 hover:text-ink",
                   )}
                 >
                   {DIETARY_LABELS[t].label}
@@ -216,8 +216,9 @@ function MenuRow({ dish }: { dish: Dish }) {
               <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Sold out</span>
             ) : null}
             {dish.extras?.length ? (
-              <span className="rounded-full bg-bone px-2 py-0.5 text-xs font-semibold text-ink-soft">
-                {dish.extras.length} add-on{dish.extras.length === 1 ? "" : "s"}
+              <span className="inline-flex items-center gap-1 rounded-full bg-action px-2.5 py-1 text-xs font-semibold text-on-action">
+                <Plus className="size-3" aria-hidden />
+                Add extras
               </span>
             ) : null}
             {dish.dietary.map((t) => (
@@ -237,7 +238,7 @@ function MenuRow({ dish }: { dish: Dish }) {
           href={askUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative mt-1 shrink-0 self-start rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition hover:bg-brand/85"
+          className="relative mt-1 shrink-0 self-start rounded-full bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action/85"
         >
           Call to ask
         </a>
@@ -248,7 +249,7 @@ function MenuRow({ dish }: { dish: Dish }) {
           aria-label={`Add ${dish.name} to order`}
           className={cn(
             "relative mt-1 grid size-11 shrink-0 place-items-center self-start rounded-full transition",
-            inCart ? "bg-ink text-paper" : "text-ink ring-1 ring-ink/20 hover:bg-ink hover:text-paper",
+            inCart ? "bg-action text-on-action" : "text-action ring-1 ring-action/45 hover:bg-action hover:text-on-action",
           )}
         >
           <Plus className="size-5" />

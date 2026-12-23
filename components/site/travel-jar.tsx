@@ -43,7 +43,7 @@ export function TravelJar() {
           </ul>
           <Link
             href="/#menu"
-            className="mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand hover:bg-brand/85"
+            className="mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action hover:bg-action/85"
           >
             Order a travel pack
             <ArrowUpRight className="size-4" />

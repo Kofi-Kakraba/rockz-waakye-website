@@ -68,7 +68,7 @@ export function Locations() {
                     href={b.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-medium text-on-brand hover:bg-brand/85"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-action px-5 text-sm font-medium text-on-action hover:bg-action/85"
                   >
                     Directions
                     <ArrowUpRight className="size-4" />

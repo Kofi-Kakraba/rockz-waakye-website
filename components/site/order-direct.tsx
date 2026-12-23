@@ -62,7 +62,7 @@ export function OrderDirect() {
 
             <a
               href="#menu"
-              className="mt-10 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+              className="mt-10 inline-flex h-12 items-center gap-2 rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
             >
               Start an order
               <ArrowUpRight className="size-4" />

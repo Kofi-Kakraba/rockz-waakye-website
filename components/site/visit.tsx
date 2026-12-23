@@ -34,7 +34,7 @@ export function Visit() {
                 href={settings.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-sm font-medium text-paper"
+                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-action px-5 text-sm font-medium text-on-action"
               >
                 Open in Maps
                 <ArrowUpRight className="size-4" />

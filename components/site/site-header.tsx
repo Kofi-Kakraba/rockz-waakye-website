@@ -98,7 +98,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-brand pr-4 pl-3.5 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-action pr-4 pl-3.5 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
             aria-label={`Your order, ${count} ${count === 1 ? "item" : "items"}`}
           >
             <ShoppingBag className="size-[1.1rem]" />
@@ -106,7 +106,7 @@ export function SiteHeader() {
             <span
               className={cn(
                 "tabular grid min-w-5 place-items-center rounded-full px-1.5 text-xs leading-5 font-semibold transition",
-                ready && count > 0 ? "bg-ink text-on-brand" : "bg-ink/15 text-on-brand/80",
+                ready && count > 0 ? "bg-paper text-ink" : "bg-ink/20 text-on-action",
               )}
             >
               {ready ? count : 0}

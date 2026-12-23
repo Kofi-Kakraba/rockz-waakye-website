@@ -44,7 +44,7 @@ export function CartSheet() {
               <Link
                 href="/#menu"
                 onClick={() => cart.setOpen(false)}
-                className="mt-6 inline-flex h-11 items-center rounded-full bg-brand px-5 text-sm font-medium text-paper"
+                className="mt-6 inline-flex h-11 items-center rounded-full bg-action px-5 text-sm font-medium text-on-action"
               >
                 Browse the menu
               </Link>
@@ -71,7 +71,7 @@ export function CartSheet() {
                       ) : null}
                     </div>
                     {line.extrasDetail.length ? (
-                      <p className="mt-0.5 text-sm text-ink-soft">
+                      <p className="mt-0.5 text-sm font-medium text-action">
                         {line.extrasDetail.map((e) => e.name).join(" · ")}
                       </p>
                     ) : null}
@@ -125,7 +125,7 @@ export function CartSheet() {
                 <button
                   type="button"
                   onClick={cart.removeProblems}
-                  className="mb-3 w-full rounded-xl bg-brand/10 px-4 py-2.5 text-left text-sm font-medium text-brand"
+                  className="mb-3 w-full rounded-xl bg-action/10 px-4 py-2.5 text-left text-sm font-medium text-action"
                 >
                   Remove unavailable items
                 </button>
@@ -142,7 +142,7 @@ export function CartSheet() {
                 onClick={() => cart.setOpen(false)}
                 aria-disabled={cart.hasProblems || cart.count === 0 || !settings.orderingEnabled}
                 className={cn(
-                  "mt-4 flex h-13 w-full items-center justify-center rounded-full bg-brand text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85",
+                  "mt-4 flex h-13 w-full items-center justify-center rounded-full bg-action text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85",
                   (cart.hasProblems || cart.count === 0 || !settings.orderingEnabled) && "pointer-events-none opacity-40",
                 )}
               >

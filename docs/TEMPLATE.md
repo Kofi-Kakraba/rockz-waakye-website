@@ -17,7 +17,7 @@ hosting project and (when ordering goes live) its own Supabase project.
 | Logo, story photos, social preview image | `public/images/` + `restaurant.config.ts` → `images` |
 | Three story facts | `restaurant.config.ts` → `storyStats` |
 | Branch addresses, hours and phones for the Locations section | `restaurant.config.ts` → `branches` |
-| Second accent colour for tags and badges | `restaurant.config.ts` → `theme.leaf` |
+| Button colour, plus tags and badges | `restaurant.config.ts` → `theme.leaf` |
 | Demo menu (also the sample menu imported into Supabase) | `lib/seed.ts` |
 | Add-ons a customer can tick on a dish (extra egg, fried plantain) | Dish rows in `lib/seed.ts`, or the Extras section of the dish form in `/admin` |
 

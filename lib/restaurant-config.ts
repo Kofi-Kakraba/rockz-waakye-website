@@ -80,11 +80,16 @@ export function readableOn(hex: string): string {
 
 /** CSS variables that give each restaurant its own palette. */
 export function themeStyle(config: RestaurantConfig): CSSProperties {
+  const leaf = config.theme.leaf ?? config.theme.dark
   return {
     "--brand": config.settings.brandAccent,
     "--on-brand": readableOn(config.settings.brandAccent),
     "--moss": config.theme.dark,
     "--moss-ink": config.theme.darkInk,
-    "--leaf": config.theme.leaf ?? config.theme.dark,
+    "--leaf": leaf,
+    // Buttons and other actions: green by default, independent of the accent
+    // colour so the accent can stay decorative.
+    "--action": leaf,
+    "--on-action": readableOn(leaf),
   } as CSSProperties
 }

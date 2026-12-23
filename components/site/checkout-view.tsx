@@ -268,7 +268,7 @@ export function CheckoutView() {
             <Link
               href="/"
               onClick={() => sessionStorage.removeItem(CONFIRM_KEY)}
-              className="inline-flex h-12 items-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper"
+              className="inline-flex h-12 items-center rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action"
             >
               Back to the menu
             </Link>
@@ -289,7 +289,7 @@ export function CheckoutView() {
       <div className="mx-auto max-w-xl px-4 pt-36 pb-32 text-center md:pt-40">
         <p className="font-display text-4xl">Your order is empty</p>
         <p className="mt-3 text-ink-soft">Pick a few plates and come back here to check out.</p>
-        <Link href="/#menu" className="mt-8 inline-flex h-12 items-center rounded-full bg-brand px-6 font-medium text-paper">
+        <Link href="/#menu" className="mt-8 inline-flex h-12 items-center rounded-full bg-action px-6 font-medium text-on-action">
           Browse the menu
         </Link>
       </div>
@@ -317,13 +317,13 @@ export function CheckoutView() {
         </div>
       ) : null}
       {!settings.orderingEnabled ? (
-        <div className="mt-6 flex gap-3 rounded-2xl bg-brand/10 px-5 py-4 text-sm text-ink">
+        <div className="mt-6 flex gap-3 rounded-2xl bg-action/10 px-5 py-4 text-sm text-ink">
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-brand" />
           <p>Online ordering is paused right now. Your cart is saved — please call us or check back soon.</p>
         </div>
       ) : null}
       {settings.orderingEnabled && closedToday && statusText ? (
-        <div className="mt-6 flex gap-3 rounded-2xl bg-brand/10 px-5 py-4 text-sm text-ink">
+        <div className="mt-6 flex gap-3 rounded-2xl bg-action/10 px-5 py-4 text-sm text-ink">
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-brand" />
           {mode === "live" ? (
             <p>
@@ -338,7 +338,7 @@ export function CheckoutView() {
         </div>
       ) : null}
       {settings.orderingEnabled && preorder && statusText ? (
-        <div className="mt-6 flex gap-3 rounded-2xl bg-brand/10 px-5 py-4 text-sm text-ink">
+        <div className="mt-6 flex gap-3 rounded-2xl bg-action/10 px-5 py-4 text-sm text-ink">
           <Info className="mt-0.5 size-4 shrink-0 text-brand" />
           <p>
             We&apos;re closed right now ({statusText}). You can pre-order for a time later today.
@@ -489,7 +489,14 @@ export function CheckoutView() {
                     {l.problem ? (
                       <p className="text-xs font-medium text-brand">{l.problem === "removed" ? "No longer on the menu" : "Sold out"}</p>
                     ) : (
-                      <p className="tabular text-sm text-ink-soft">× {l.quantity}</p>
+                      <>
+                        {l.extrasDetail.length ? (
+                          <p className="text-sm font-medium text-action">
+                            {l.extrasDetail.map((e) => e.name).join(" · ")}
+                          </p>
+                        ) : null}
+                        <p className="tabular text-sm text-ink-soft">× {l.quantity}</p>
+                      </>
                     )}
                   </div>
                   {!l.problem && l.dish ? <span className="tabular text-sm">{fmt(l.dish.priceCents * l.quantity)}</span> : null}
@@ -541,7 +548,7 @@ export function CheckoutView() {
             <button
               type="submit"
               disabled={blocked}
-              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85 disabled:opacity-40 lg:flex"
+              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-action text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85 disabled:opacity-40 lg:flex"
             >
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {mode === "demo" ? "Place demo order" : "Place order"} · {fmt(total)}
@@ -554,7 +561,7 @@ export function CheckoutView() {
           <button
             type="submit"
             disabled={blocked}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-paper disabled:opacity-40"
+            className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-action text-[0.9375rem] font-medium text-on-action disabled:opacity-40"
           >
             {pending ? <Loader2 className="size-4 animate-spin" /> : null}
             {mode === "demo" ? "Place demo order" : "Place order"} · {fmt(total)}

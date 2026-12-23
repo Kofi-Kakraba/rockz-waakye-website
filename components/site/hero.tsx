@@ -35,14 +35,14 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#menu"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-action px-6 text-[0.9375rem] font-medium text-on-action transition hover:bg-action/85"
             >
               {settings.orderingEnabled ? "Start an order" : "See the menu"}
               <ArrowUpRight className="size-4" />
             </a>
             <a
               href="#direct"
-              className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/20 transition hover:bg-ink/5"
+              className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-action ring-1 ring-action/40 transition hover:bg-action/5"
             >
               Why order direct
               <ArrowDown className="size-4" />
