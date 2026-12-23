@@ -8,6 +8,8 @@ const trimmed = (max: number) => z.string().trim().max(max)
 export const cartLineSchema = z.object({
   dishId: z.string().min(1).max(64),
   quantity: z.number().int().min(1).max(MAX_QUANTITY),
+  /** Ids of the extras chosen for this portion; priced by the server. */
+  extras: z.array(z.string().min(1).max(64)).max(8).default([]),
 })
 
 /**

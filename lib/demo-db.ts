@@ -40,6 +40,7 @@ export function readDemoDb(): DemoDb | null {
     if (parsed?.version !== 1 || !Array.isArray(parsed.dishes)) return null
     // New settings keys added in later versions fall back to defaults.
     parsed.settings = { ...seedStorefront.settings, ...parsed.settings }
+    parsed.dishes = parsed.dishes.map((d) => ({ ...d, extras: d.extras ?? [] }))
     return parsed
   } catch {
     return null

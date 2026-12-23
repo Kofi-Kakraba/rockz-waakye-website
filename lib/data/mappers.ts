@@ -1,6 +1,6 @@
 import { seedSettings } from "@/lib/seed"
 import { settingsSchema } from "@/lib/admin-schemas"
-import type { Allergen, Category, DietaryTag, Dish, Order, OrderItem, Settings } from "@/lib/types"
+import type { Allergen, Category, DietaryTag, Dish, DishExtra, Order, OrderItem, Settings } from "@/lib/types"
 
 /* Database rows use snake_case; the app uses camelCase. */
 
@@ -17,6 +17,7 @@ export type DishRow = {
   ingredients: string[]
   allergens: string[]
   dietary: string[]
+  extras: DishExtra[] | null
   accent: string
   available: boolean
   featured: boolean
@@ -38,6 +39,7 @@ export const toDish = (r: DishRow): Dish => ({
   ingredients: r.ingredients ?? [],
   allergens: (r.allergens ?? []) as Allergen[],
   dietary: (r.dietary ?? []) as DietaryTag[],
+  extras: r.extras ?? [],
   accent: r.accent,
   available: r.available,
   featured: r.featured,
@@ -56,6 +58,7 @@ export const fromDish = (d: Omit<Dish, "id">) => ({
   ingredients: d.ingredients,
   allergens: d.allergens,
   dietary: d.dietary,
+  extras: d.extras ?? [],
   accent: d.accent,
   available: d.available,
   featured: d.featured,

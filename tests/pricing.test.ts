@@ -55,3 +55,54 @@ describe("priceOrder", () => {
     expect(priceOrder(catalog, { ...settings, deliveryEnabled: false }, [{ dishId: "a", quantity: 1 }], "delivery")).toMatchObject({ ok: false, code: "fulfillment" })
   })
 })
+
+describe("priceOrder with extras", () => {
+  const withExtras = [
+    {
+      id: "w",
+      name: "Waakye",
+      priceCents: 9000,
+      available: true,
+      extras: [
+        { id: "extra-egg", name: "Extra egg", priceCents: 500 },
+        { id: "plantain", name: "Fried plantain", priceCents: 1000 },
+      ],
+    },
+  ]
+
+  it("adds the chosen extras to the unit price", () => {
+    const r = priceOrder(withExtras, settings, [{ dishId: "w", quantity: 2, extras: ["extra-egg", "plantain"] }], "pickup")
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.items[0]).toMatchObject({ unitPriceCents: 10500, lineTotalCents: 21000 })
+    expect(r.items[0].name).toBe("Waakye + extra egg, fried plantain")
+    expect(r.subtotalCents).toBe(21000)
+  })
+
+  it("keeps the same dish with different extras as separate lines", () => {
+    const r = priceOrder(
+      withExtras,
+      settings,
+      [
+        { dishId: "w", quantity: 1 },
+        { dishId: "w", quantity: 1, extras: ["extra-egg"] },
+        { dishId: "w", quantity: 1, extras: ["extra-egg"] },
+      ],
+      "pickup",
+    )
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.items).toHaveLength(2)
+    expect(r.subtotalCents).toBe(9000 + 9500 * 2)
+  })
+
+  it("rejects an extra the dish doesn't offer", () => {
+    const r = priceOrder(withExtras, settings, [{ dishId: "w", quantity: 1, extras: ["caviar"] }], "pickup")
+    expect(r).toMatchObject({ ok: false, code: "unknown_extra" })
+  })
+
+  it("prices dishes without extras at the menu price", () => {
+    const r = priceOrder(withExtras, settings, [{ dishId: "w", quantity: 1, extras: [] }], "pickup")
+    expect(r.ok && r.subtotalCents).toBe(9000)
+  })
+})

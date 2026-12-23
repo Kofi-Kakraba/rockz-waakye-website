@@ -121,7 +121,7 @@ export function CheckoutView() {
       ...form,
       requestedTime,
       fulfillment,
-      items: validLines.map((l) => ({ dishId: l.dishId, quantity: l.quantity })),
+      items: validLines.map((l) => ({ dishId: l.dishId, quantity: l.quantity, extras: l.extras })),
       startedAt: startedAt.current,
       idempotencyKey: checkoutKey.current || undefined,
       expectedTotalCents: total,

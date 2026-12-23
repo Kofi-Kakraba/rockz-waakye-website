@@ -54,7 +54,7 @@ export function CartSheet() {
           <>
             <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6">
               {cart.lines.map((line) => (
-                <li key={line.dishId} className="flex gap-4 border-b border-line py-4 last:border-b-0">
+                <li key={line.key} className="flex gap-4 border-b border-line py-4 last:border-b-0">
                   <DishImage
                     src={line.dish?.imageUrl ?? null}
                     alt=""
@@ -66,24 +66,29 @@ export function CartSheet() {
                       <p className="truncate font-medium text-ink">{line.dish?.name ?? "Removed dish"}</p>
                       {!line.problem && line.dish ? (
                         <p className="tabular ml-auto shrink-0 text-sm font-medium">
-                          {fmt(line.dish.priceCents * line.quantity)}
+                          {fmt(line.unitPriceCents * line.quantity)}
                         </p>
                       ) : null}
                     </div>
+                    {line.extrasDetail.length ? (
+                      <p className="mt-0.5 text-sm text-ink-soft">
+                        {line.extrasDetail.map((e) => e.name).join(" · ")}
+                      </p>
+                    ) : null}
                     {line.problem ? (
                       <p className="mt-1 flex items-center gap-1.5 text-sm text-brand">
                         <AlertTriangle className="size-3.5" />
                         {line.problem === "removed" ? "No longer on the menu" : "Sold out — remove to continue"}
                       </p>
                     ) : (
-                      <p className="tabular text-sm text-ink-soft">{fmt(line.dish!.priceCents)} each</p>
+                      <p className="tabular text-sm text-ink-soft">{fmt(line.unitPriceCents)} each</p>
                     )}
                     <div className="mt-2.5 flex items-center gap-2">
                       {!line.problem ? (
                         <div className="flex h-10 items-center rounded-full ring-1 ring-ink/15">
                           <button
                             type="button"
-                            onClick={() => cart.setQuantity(line.dishId, line.quantity - 1)}
+                            onClick={() => cart.setQuantity(line.key, line.quantity - 1)}
                             className="grid size-10 place-items-center rounded-full"
                             aria-label={`One fewer ${line.dish?.name}`}
                           >
@@ -92,7 +97,7 @@ export function CartSheet() {
                           <span className="tabular w-6 text-center text-sm font-medium">{line.quantity}</span>
                           <button
                             type="button"
-                            onClick={() => cart.setQuantity(line.dishId, line.quantity + 1)}
+                            onClick={() => cart.setQuantity(line.key, line.quantity + 1)}
                             disabled={line.quantity >= 20}
                             className="grid size-10 place-items-center rounded-full disabled:opacity-30"
                             aria-label={`One more ${line.dish?.name}`}
@@ -103,7 +108,7 @@ export function CartSheet() {
                       ) : null}
                       <button
                         type="button"
-                        onClick={() => cart.remove(line.dishId)}
+                        onClick={() => cart.remove(line.key)}
                         className="ml-auto grid size-10 place-items-center rounded-full text-ink-soft hover:bg-ink/5 hover:text-ink"
                         aria-label={`Remove ${line.dish?.name ?? "item"}`}
                       >

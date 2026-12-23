@@ -3,20 +3,29 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { toast } from "sonner"
 import { MAX_QUANTITY } from "@/lib/checkout-schema"
-import type { Dish } from "@/lib/types"
+import { lineKey } from "@/lib/pricing"
+import type { Dish, DishExtra } from "@/lib/types"
 import { useStore } from "./store-provider"
 
-type Line = { dishId: string; quantity: number }
-export type CartLine = Line & { dish: Dish | null; problem: "removed" | "unavailable" | null }
+type Line = { dishId: string; quantity: number; extras: string[] }
+
+export type CartLine = Line & {
+  /** Dish plus extras, so the same dish with different extras stays two lines. */
+  key: string
+  dish: Dish | null
+  extrasDetail: DishExtra[]
+  unitPriceCents: number
+  problem: "removed" | "unavailable" | null
+}
 
 type Cart = {
   lines: CartLine[]
   count: number
   subtotalCents: number
   hasProblems: boolean
-  add: (dish: Dish, quantity?: number) => void
-  setQuantity: (dishId: string, quantity: number) => void
-  remove: (dishId: string) => void
+  add: (dish: Dish, quantity?: number, extras?: string[]) => void
+  setQuantity: (key: string, quantity: number) => void
+  remove: (key: string) => void
   clear: () => void
   removeProblems: () => void
   open: boolean
@@ -28,8 +37,8 @@ const CartContext = createContext<Cart | null>(null)
 const KEY = "sorrel:cart:v1"
 
 /**
- * The cart only stores dish ids and quantities. Names and prices always come
- * from the current menu, so a stale cart can never show an old price.
+ * The cart only stores dish ids, extra ids and quantities. Names and prices
+ * always come from the current menu, so a stale cart can never show an old price.
  */
 export function CartProvider({ children }: { children: ReactNode }) {
   const { dishes } = useStore()
@@ -46,7 +55,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setRaw(
           parsed
             .filter((l) => typeof l?.dishId === "string" && Number.isInteger(l?.quantity))
-            .map((l) => ({ dishId: l.dishId, quantity: Math.min(MAX_QUANTITY, Math.max(1, l.quantity)) })),
+            .map((l) => ({
+              dishId: l.dishId,
+              quantity: Math.min(MAX_QUANTITY, Math.max(1, l.quantity)),
+              extras: Array.isArray(l.extras) ? l.extras.filter((e: unknown) => typeof e === "string") : [],
+            })),
         )
       }
     } catch {}
@@ -75,22 +88,32 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () =>
       raw.map((l) => {
         const dish = byId.get(l.dishId) ?? null
-        return { ...l, dish, problem: !dish ? "removed" : !dish.available ? "unavailable" : null }
+        const extrasDetail = (dish?.extras ?? []).filter((e) => l.extras.includes(e.id))
+        const gone = dish ? l.extras.some((id) => !(dish.extras ?? []).some((e) => e.id === id)) : false
+        return {
+          ...l,
+          key: lineKey(l.dishId, l.extras),
+          dish,
+          extrasDetail,
+          unitPriceCents: (dish?.priceCents ?? 0) + extrasDetail.reduce((sum, e) => sum + e.priceCents, 0),
+          problem: !dish || gone ? "removed" : !dish.available ? "unavailable" : null,
+        }
       }),
     [raw, byId],
   )
 
-  const add = useCallback((dish: Dish, quantity = 1) => {
+  const add = useCallback((dish: Dish, quantity = 1, extras: string[] = []) => {
     if (!dish.available) return
+    const key = lineKey(dish.id, extras)
     let capped = false
     setRaw((prev) => {
-      const existing = prev.find((l) => l.dishId === dish.id)
+      const existing = prev.find((l) => lineKey(l.dishId, l.extras) === key)
       if (existing) {
         const next = Math.min(MAX_QUANTITY, existing.quantity + quantity)
         capped = next === MAX_QUANTITY
-        return prev.map((l) => (l.dishId === dish.id ? { ...l, quantity: next } : l))
+        return prev.map((l) => (lineKey(l.dishId, l.extras) === key ? { ...l, quantity: next } : l))
       }
-      return [...prev, { dishId: dish.id, quantity: Math.min(MAX_QUANTITY, quantity) }]
+      return [...prev, { dishId: dish.id, quantity: Math.min(MAX_QUANTITY, quantity), extras }]
     })
     toast(capped ? `${dish.name} — that's the online maximum` : `${dish.name} added to your order`, {
       id: "cart-add",
@@ -98,15 +121,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const setQuantity = useCallback((dishId: string, quantity: number) => {
+  const setQuantity = useCallback((key: string, quantity: number) => {
     setRaw((prev) =>
       quantity <= 0
-        ? prev.filter((l) => l.dishId !== dishId)
-        : prev.map((l) => (l.dishId === dishId ? { ...l, quantity: Math.min(MAX_QUANTITY, quantity) } : l)),
+        ? prev.filter((l) => lineKey(l.dishId, l.extras) !== key)
+        : prev.map((l) =>
+            lineKey(l.dishId, l.extras) === key ? { ...l, quantity: Math.min(MAX_QUANTITY, quantity) } : l,
+          ),
     )
   }, [])
 
-  const remove = useCallback((dishId: string) => setRaw((p) => p.filter((l) => l.dishId !== dishId)), [])
+  const remove = useCallback((key: string) => setRaw((p) => p.filter((l) => lineKey(l.dishId, l.extras) !== key)), [])
   const clear = useCallback(() => setRaw([]), [])
   const removeProblems = useCallback(
     () => setRaw((p) => p.filter((l) => byId.get(l.dishId)?.available)),
@@ -118,7 +143,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return {
       lines,
       count: valid.reduce((n, l) => n + l.quantity, 0),
-      subtotalCents: valid.reduce((n, l) => n + l.quantity * (l.dish?.priceCents ?? 0), 0),
+      subtotalCents: valid.reduce((n, l) => n + l.quantity * l.unitPriceCents, 0),
       hasProblems: lines.some((l) => l.problem),
       add,
       setQuantity,

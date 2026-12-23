@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/money"
 import { ALLERGEN_LABELS, DIETARY_LABELS } from "@/lib/labels"
 import { MAX_QUANTITY } from "@/lib/checkout-schema"
 import type { Dish } from "@/lib/types"
+import { cn } from "@/lib/utils"
 import { DishImage } from "./dish-image"
 
 export function DishDialog({
@@ -33,11 +34,17 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
   const { settings, categories } = useStore()
   const { add } = useCart()
   const [qty, setQty] = useState(1)
+  const [selected, setSelected] = useState<string[]>([])
   const category = categories.find((c) => c.id === dish.categoryId)
   const onRequest = dish.priceCents === 0
   const canOrder = dish.available && settings.orderingEnabled && !onRequest
   const askUrl = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
+  const extras = dish.extras ?? []
+  const chosen = extras.filter((e) => selected.includes(e.id))
+  const unitCents = dish.priceCents + chosen.reduce((sum, e) => sum + e.priceCents, 0)
+  const toggleExtra = (id: string) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   return (
       <DialogContent className="max-h-[calc(100svh-1.5rem)] max-w-[calc(100%-1.5rem)] gap-0 overflow-y-auto rounded-3xl bg-paper p-0 sm:max-w-[min(56rem,calc(100%-3rem))] md:grid md:grid-cols-2 md:overflow-hidden">
@@ -71,6 +78,36 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
             <div className="mt-6">
               <h3 className="eyebrow text-ink-soft">On the plate</h3>
               <p className="mt-2 text-[0.9375rem] text-ink">{dish.ingredients.join(" · ")}</p>
+            </div>
+          ) : null}
+
+          {extras.length && !onRequest ? (
+            <div className="mt-6">
+              <h3 className="eyebrow text-ink-soft">Add extras</h3>
+              <ul className="mt-3 grid gap-2">
+                {extras.map((extra) => {
+                  const checked = selected.includes(extra.id)
+                  return (
+                    <li key={extra.id}>
+                      <label
+                        className={cn(
+                          "flex cursor-pointer items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[0.9375rem] transition",
+                          checked ? "bg-brand/10 ring-1 ring-brand/40" : "ring-1 ring-ink/10 hover:bg-ink/[0.03]",
+                        )}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleExtra(extra.id)}
+                          className="size-4 accent-[var(--brand)]"
+                        />
+                        <span className="flex-1">{extra.name}</span>
+                        <span className="tabular text-ink-soft">+{fmt(extra.priceCents)}</span>
+                      </label>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           ) : null}
 
@@ -123,13 +160,13 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                 <button
                   type="button"
                   onClick={() => {
-                    add(dish, qty)
+                    add(dish, qty, selected)
                     onDone()
                   }}
                   className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
                 >
                   <span>Add to order</span>
-                  <span>{fmt(dish.priceCents * qty)}</span>
+                  <span>{fmt(unitCents * qty)}</span>
                 </button>
               </>
             ) : (

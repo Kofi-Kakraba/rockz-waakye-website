@@ -61,6 +61,16 @@ export const dishInputSchema = z.object({
   ingredients: z.array(text(60).min(1)).max(20),
   allergens: z.array(z.enum(ALLERGENS)).max(14),
   dietary: z.array(z.enum(DIETARY_TAGS)).max(5),
+  extras: z
+    .array(
+      z.object({
+        id: text(40).min(1),
+        name: text(40).min(1),
+        priceCents: z.number().int().min(0).max(100000),
+      }),
+    )
+    .max(8)
+    .default([]),
   accent: hex,
   available: z.boolean(),
   featured: z.boolean(),

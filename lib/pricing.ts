@@ -11,9 +11,25 @@ export type PricedOrder = {
 
 export type PricingError = {
   ok: false
-  code: "empty" | "unknown_dish" | "unavailable" | "quantity" | "fulfillment" | "minimum" | "ordering_off"
+  code:
+    | "empty"
+    | "unknown_dish"
+    | "unavailable"
+    | "unknown_extra"
+    | "quantity"
+    | "fulfillment"
+    | "minimum"
+    | "ordering_off"
   message: string
   dishIds?: string[]
+}
+
+/** A dish plus the ids of any extras chosen for it. */
+export type PricedLine = { dishId: string; quantity: number; extras?: string[] }
+
+/** Two lines belong together when they are the same dish with the same extras. */
+export function lineKey(dishId: string, extras: string[] = []) {
+  return [dishId, ...[...extras].sort()].join("|")
 }
 
 /**
@@ -21,12 +37,12 @@ export type PricingError = {
  * real orders and by the browser for the demo, so both behave identically.
  */
 export function priceOrder(
-  catalog: Pick<Dish, "id" | "name" | "priceCents" | "available">[],
+  catalog: (Pick<Dish, "id" | "name" | "priceCents" | "available"> & { extras?: Dish["extras"] })[],
   settings: Pick<
     Settings,
     "orderingEnabled" | "pickupEnabled" | "deliveryEnabled" | "deliveryFeeCents" | "deliveryMinimumCents"
   >,
-  lines: { dishId: string; quantity: number }[],
+  lines: PricedLine[],
   fulfillment: Fulfillment,
 ): PricedOrder | PricingError {
   if (!settings.orderingEnabled) {
@@ -40,21 +56,26 @@ export function priceOrder(
   }
 
   // Merge duplicate lines so a client can't sneak past per-line quantity limits.
-  const merged = new Map<string, number>()
+  const merged = new Map<string, { dishId: string; extras: string[]; quantity: number }>()
   for (const line of lines) {
     if (!Number.isInteger(line.quantity) || line.quantity < 1) {
       return { ok: false, code: "quantity", message: "Each item needs a quantity of at least one." }
     }
-    merged.set(line.dishId, (merged.get(line.dishId) ?? 0) + line.quantity)
+    const extras = Array.isArray(line.extras) ? line.extras : []
+    const key = lineKey(line.dishId, extras)
+    const existing = merged.get(key)
+    if (existing) existing.quantity += line.quantity
+    else merged.set(key, { dishId: line.dishId, extras, quantity: line.quantity })
   }
   if (merged.size === 0) return { ok: false, code: "empty", message: "Your order is empty." }
 
   const byId = new Map(catalog.map((d) => [d.id, d]))
   const unknown: string[] = []
   const unavailable: string[] = []
+  const unknownExtras: string[] = []
   const items: OrderItem[] = []
 
-  for (const [dishId, quantity] of merged) {
+  for (const { dishId, extras: extraIds, quantity } of merged.values()) {
     const dish = byId.get(dishId)
     if (!dish) {
       unknown.push(dishId)
@@ -72,12 +93,22 @@ export function priceOrder(
         dishIds: [dishId],
       }
     }
+    const chosen: { name: string; priceCents: number }[] = []
+    for (const extraId of extraIds) {
+      const extra = (dish.extras ?? []).find((e) => e.id === extraId)
+      if (!extra) {
+        unknownExtras.push(dish.name)
+        break
+      }
+      chosen.push(extra)
+    }
+    const unitPriceCents = dish.priceCents + chosen.reduce((sum, e) => sum + e.priceCents, 0)
     items.push({
       dishId,
-      name: dish.name,
-      unitPriceCents: dish.priceCents,
+      name: chosen.length ? `${dish.name} + ${chosen.map((e) => e.name.toLowerCase()).join(", ")}` : dish.name,
+      unitPriceCents,
       quantity,
-      lineTotalCents: dish.priceCents * quantity,
+      lineTotalCents: unitPriceCents * quantity,
     })
   }
 
@@ -87,6 +118,13 @@ export function priceOrder(
       code: "unknown_dish",
       message: "Part of your order is no longer on the menu. Please review your cart.",
       dishIds: unknown,
+    }
+  }
+  if (unknownExtras.length) {
+    return {
+      ok: false,
+      code: "unknown_extra",
+      message: "Some extras are no longer available. Please review your cart.",
     }
   }
   if (unavailable.length) {

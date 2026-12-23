@@ -1,5 +1,16 @@
 import type { Category, Dish, Settings, StorefrontData } from "./types"
 import { restaurant } from "@/restaurant.config"
+import type { DishExtra } from "./types"
+
+/** Add-ons for the waakye packages. Prices are placeholders until the kitchen confirms them. */
+const PACKAGE_EXTRAS: DishExtra[] = [
+  { id: "extra-egg", name: "Extra egg", priceCents: 500 },
+  { id: "fried-plantain", name: "Fried plantain", priceCents: 1000 },
+  { id: "extra-shito", name: "Extra shito", priceCents: 500 },
+  { id: "extra-wele", name: "Extra wele", priceCents: 800 },
+  { id: "extra-meat", name: "Extra meat", priceCents: 1500 },
+  { id: "extra-fish", name: "Extra fried fish", priceCents: 2000 },
+]
 
 /**
  * Demo Mode content. It is also what "Import sample menu" copies into Supabase
@@ -38,6 +49,7 @@ export const seedDishes: Dish[] = [
     available: true,
     featured: false,
     inShowcase: true,
+    extras: PACKAGE_EXTRAS,
     position: 0,
   },
   {
@@ -57,6 +69,7 @@ export const seedDishes: Dish[] = [
     available: true,
     featured: true,
     inShowcase: true,
+    extras: PACKAGE_EXTRAS,
     position: 1,
   },
   {
@@ -76,6 +89,7 @@ export const seedDishes: Dish[] = [
     available: true,
     featured: false,
     inShowcase: true,
+    extras: PACKAGE_EXTRAS,
     position: 2,
   },
   {
@@ -112,6 +126,7 @@ export const seedDishes: Dish[] = [
     available: true,
     featured: false,
     inShowcase: true,
+    extras: [{ id: "extra-pepper", name: "Extra pepper sauce", priceCents: 300 }],
     position: 1,
   },
   {

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Loader2, Trash2 } from "lucide-react"
+import { Loader2, Plus, Trash2 } from "lucide-react"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
 import { useAdmin, useAdminData } from "./admin-provider"
@@ -30,6 +30,7 @@ function toDraft(d: Dish | null, nextPosition: number, categoryId: string | null
       ingredientsText: "",
       allergens: [],
       dietary: [],
+      extras: [],
       accent: SWATCHES[nextPosition % SWATCHES.length],
       available: true,
       featured: false,
@@ -112,6 +113,7 @@ export function DishEditor({
     const { price: _p, ingredientsText, ...rest } = draft
     const res = await saveDish({
       ...rest,
+      extras: rest.extras ?? [],
       priceCents,
       ingredients: ingredientsText.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 20),
       imageAlt: rest.imageAlt || rest.name,
@@ -157,6 +159,67 @@ export function DishEditor({
                 </select>
               </div>
             </div>
+
+            <fieldset>
+              <legend className="text-sm font-medium">Extras</legend>
+              <p className="mt-0.5 text-xs text-ink-soft">
+                Add-ons a customer can tick, e.g. extra egg or fried plantain. Leave empty for none.
+              </p>
+              <ul className="mt-2 grid gap-2">
+                {(draft.extras ?? []).map((extra, i) => (
+                  <li key={extra.id} className="flex items-center gap-2">
+                    <input
+                      aria-label={`Extra ${i + 1} name`}
+                      value={extra.name}
+                      placeholder="Extra egg"
+                      onChange={(e) => {
+                        const name = e.target.value
+                        set(
+                          "extras",
+                          (draft.extras ?? []).map((x) => (x === extra ? { ...x, name } : x)),
+                        )
+                      }}
+                      className="h-10 min-w-0 flex-1 rounded-xl bg-bone px-3 text-[0.9375rem] ring-1 ring-ink/12 focus:ring-2 focus:ring-ink focus:outline-none"
+                    />
+                    <input
+                      aria-label={`Extra ${i + 1} price`}
+                      value={(extra.priceCents / 100).toFixed(2)}
+                      inputMode="decimal"
+                      onChange={(e) => {
+                        const cents = parsePriceToCents(e.target.value) ?? 0
+                        set(
+                          "extras",
+                          (draft.extras ?? []).map((x) => (x === extra ? { ...x, priceCents: cents } : x)),
+                        )
+                      }}
+                      className="tabular h-10 w-24 rounded-xl bg-bone px-3 text-right text-[0.9375rem] ring-1 ring-ink/12 focus:ring-2 focus:ring-ink focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove extra ${i + 1}`}
+                      onClick={() => set("extras", (draft.extras ?? []).filter((x) => x !== extra))}
+                      className="grid size-10 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-ink/5 hover:text-ink"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                disabled={(draft.extras ?? []).length >= 8}
+                onClick={() =>
+                  set("extras", [
+                    ...(draft.extras ?? []),
+                    { id: `extra-${Date.now().toString(36)}`, name: "", priceCents: 0 },
+                  ])
+                }
+                className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink ring-1 ring-ink/15 hover:bg-ink/5 disabled:opacity-40"
+              >
+                <Plus className="size-3.5" />
+                Add extra
+              </button>
+            </fieldset>
 
             <Text
               label="Ingredients"

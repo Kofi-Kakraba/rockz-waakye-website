@@ -33,6 +33,13 @@ export type Category = {
   position: number
 }
 
+export type DishExtra = {
+  id: string
+  name: string
+  /** Added to the dish price for one portion. */
+  priceCents: number
+}
+
 export type Dish = {
   id: string
   categoryId: string | null
@@ -47,6 +54,8 @@ export type Dish = {
   ingredients: string[]
   allergens: Allergen[]
   dietary: DietaryTag[]
+  /** Optional add-ons, chosen per portion in the dish dialog. */
+  extras?: DishExtra[]
   /** Hex colour used for the showcase placemat and accents. */
   accent: string
   available: boolean

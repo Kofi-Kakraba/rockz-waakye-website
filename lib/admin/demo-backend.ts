@@ -35,7 +35,8 @@ export const demoBackend: AdminBackend = {
     const parsed = dishInputSchema.safeParse(input)
     if (!parsed.success) return fail("Please check the highlighted fields.", fieldErrors(parsed.error))
     const db = current()
-    const dish = { ...parsed.data, id: parsed.data.id ?? demoId("dish") }
+    const id = parsed.data.id ?? demoId("dish")
+    const dish = { ...parsed.data, id, extras: db.dishes.find((d) => d.id === id)?.extras ?? [] }
     const exists = db.dishes.some((d) => d.id === dish.id)
     const dishes = exists ? db.dishes.map((d) => (d.id === dish.id ? dish : d)) : [...db.dishes, dish]
     const res = commit({ ...db, dishes })

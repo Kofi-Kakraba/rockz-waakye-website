@@ -142,7 +142,7 @@ export function AdminProvider({ mode, children }: { mode: "demo" | "live"; child
     async (dish: Dish, patch: Partial<Dish>) => {
       const next = { ...dish, ...patch }
       update((d) => ({ ...d, dishes: d.dishes.map((x) => (x.id === dish.id ? next : x)) })) // optimistic
-      const res = await backend.saveDish(next)
+      const res = await backend.saveDish({ ...next, extras: next.extras ?? [] })
       if (!res.ok) update((d) => ({ ...d, dishes: d.dishes.map((x) => (x.id === dish.id ? dish : x)) }))
       return report(res)
     },

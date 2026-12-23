@@ -46,8 +46,8 @@ export const restaurant: RestaurantConfig = {
       "Ghanaian waakye wrapped the traditional way, signature travel jars for the flight home, cocktails at the bar and live hiplife sets on weekends. Cantonments and East Legon.",
     storyTitle: "From Rockstone's Office to Rockz Waakye.",
     storyBody:
-      "Rockz Waakye brings together authentic Ghanaian waakye wrapped in traditional banana leaves (and signature travel jars) with vibrant nightlife, live DJs and celebrity hospitality in Accra.\n\nIt started in November 2009 as Rockstone's Office, founded by hiplife pioneer Reggie Rockstone, and was registered independently as RockzWaakye in August 2021.\n\nThe original branch sits on Osu Ave Extension in Cantonments, opposite Afrikiko and near Jubilee House. The East Legon branch on Sunflower Street never closes.\n\nOrder here, at the counter, or call the kitchen. Nothing goes through an app in between.",
-    instagramUrl: "",
+      "Rockz Waakye brings together authentic Ghanaian waakye wrapped in traditional banana leaves (and signature travel jars) with vibrant nightlife, live DJs and celebrity hospitality in Accra.\n\nIt started in November 2009 as Rockstone's Office, founded by hiplife pioneer Reggie Rockstone, and was registered independently as RockzWaakye in August 2021.\n\nThe original branch sits on Osu Ave Extension in Cantonments, opposite Afrikiko and near Jubilee House. The East Legon branch on Sunflower Street never closes.\n\nOrder on this site, at the counter, or by phone. Whichever you pick, the order comes straight to us.",
+    instagramUrl: "https://www.instagram.com/rockzwaakye/",
     brandAccent: "#FFD100",
   },
   theme: {

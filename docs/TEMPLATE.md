@@ -19,6 +19,7 @@ hosting project and (when ordering goes live) its own Supabase project.
 | Branch addresses, hours and phones for the Locations section | `restaurant.config.ts` → `branches` |
 | Second accent colour for tags and badges | `restaurant.config.ts` → `theme.leaf` |
 | Demo menu (also the sample menu imported into Supabase) | `lib/seed.ts` |
+| Add-ons a customer can tick on a dish (extra egg, fried plantain) | Dish rows in `lib/seed.ts`, or the Extras section of the dish form in `/admin` |
 
 Buttons filled with `--brand` take their text colour from `--on-brand`, which
 is derived from the brand colour's luminance, so a light accent such as yellow
@@ -92,6 +93,9 @@ restaurant's settings, menu and orders.
 
 `NEXT_PUBLIC_SITE_URL` is also per restaurant; it is used for metadata and
 absolute links.
+
+A project created before add-ons existed needs `0002_dish_extras.sql` run
+against it; it only adds the `dishes.extras` column, defaulting to `[]`.
 
 ## Adding a font pair
 
