@@ -14,7 +14,7 @@ export const restaurant: RestaurantConfig = {
     tagline: "Banana-leaf waakye, all night in Accra",
     description:
       "Rockz Waakye wraps authentic Ghanaian waakye in banana leaves, pours cocktails and plays hiplife until late. Cantonments and East Legon, Accra.",
-    logoUrl: null,
+    logoUrl: "/images/rockz/logo.png",
     phone: "+233 50 050 0501",
     email: "",
     addressLine: "Osu Ave Extension, opposite Afrikiko",
@@ -63,7 +63,7 @@ export const restaurant: RestaurantConfig = {
         alt: "Waakye served in a banana leaf with boiled egg and shito at Rockz Waakye",
       },
     ],
-    og: { url: "/images/rockz/hero-waakye.jpg", width: 828, height: 516 },
+    og: { url: "/images/rockz/og.jpg", width: 1200, height: 630 },
   },
   storyStats: [
     { value: "2009", label: "opened as Rockstone's Office" },
