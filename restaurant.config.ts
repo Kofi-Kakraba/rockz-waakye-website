@@ -72,11 +72,11 @@ export const restaurant: RestaurantConfig = {
   ],
   branches: [
     {
-      name: "Cantonments — Flagship",
+      name: "East Cantonments — Flagship",
       address: "Osu Ave Extension",
       landmark: "Opposite Afrikiko, near Jubilee House",
       hours: "Mon–Thu 7:00–22:00 · Fri–Sat 24 hours · Sun 00:00–06:00",
-      phones: ["050 050 0501", "024 449 6969"],
+      phones: ["050 050 0501"],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Rockz+Waakye+Cantonments+Accra",
     },
     {
@@ -84,7 +84,7 @@ export const restaurant: RestaurantConfig = {
       address: "Sunflower Street, East Legon",
       plusCode: "JVQ2+29R",
       hours: "Open 24 hours, every day",
-      phones: ["056 069 2942", "026 110 3749"],
+      phones: ["024 243 9939"],
       mapUrl: "https://www.google.com/maps/search/?api=1&query=RockzWaakye+East+Legon",
     },
   ],
