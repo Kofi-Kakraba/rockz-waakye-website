@@ -1,16 +1,11 @@
 "use client"
 
 import { ArrowUpRight, Disc3, Music4 } from "lucide-react"
-import { restaurant } from "@/restaurant.config"
 import { useStore } from "@/components/providers/store-provider"
-import { whatsappHref } from "./order-actions"
 
 export function Nightlife() {
   const { settings } = useStore()
-  const book = whatsappHref(
-    restaurant.orderLinks?.whatsapp || settings.phone,
-    "Hello Rockz Waakye, I would like to book a table for Friday.",
-  )
+  const book = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
 
   return (
     <section id="nightlife" className="bg-brand text-on-brand">
@@ -27,8 +22,6 @@ export function Nightlife() {
           </div>
           <a
             href={book}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-[#111111] px-6 text-[0.9375rem] font-medium text-white hover:bg-black md:self-auto"
           >
             Book a table

@@ -34,13 +34,6 @@ export type Branch = {
   plusCode?: string
 }
 
-export type OrderLinks = {
-  /** WhatsApp number; digits are extracted, so "+233 50 050 0501" is fine. */
-  whatsapp?: string
-  /** Delivery app storefronts. */
-  boltFood?: string
-  glovo?: string
-}
 
 export type RestaurantConfig = {
   /** Folder and repository name, e.g. "harbour-kitchen". */
@@ -66,8 +59,6 @@ export type RestaurantConfig = {
   storyStats: StoryStat[]
   /** Extra branch listings; the storefront renders them in the Locations section. */
   branches?: Branch[]
-  /** Direct ordering channels, used when online checkout is switched off. */
-  orderLinks?: OrderLinks
 }
 
 const HEX = /^#[0-9a-fA-F]{6}$/

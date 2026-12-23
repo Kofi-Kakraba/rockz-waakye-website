@@ -7,8 +7,6 @@ import { Menu, ShoppingBag, X } from "lucide-react"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { useCart } from "@/components/providers/cart-provider"
 import { useStore } from "@/components/providers/store-provider"
-import { restaurant } from "@/restaurant.config"
-import { whatsappHref } from "./order-actions"
 import { OpenStatus } from "./open-status"
 import { cn } from "@/lib/utils"
 
@@ -51,7 +49,7 @@ export function Wordmark({ className, compact = false }: { className?: string; c
 
 export function SiteHeader() {
   const { count, setOpen, ready } = useCart()
-  const { mode, settings } = useStore()
+  const { mode } = useStore()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -97,35 +95,23 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-4">
           <OpenStatus className="hidden lg:inline-flex" />
-          {settings.orderingEnabled ? (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="relative inline-flex h-11 items-center gap-2 rounded-full bg-brand pr-4 pl-3.5 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
-              aria-label={`Your order, ${count} ${count === 1 ? "item" : "items"}`}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-brand pr-4 pl-3.5 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+            aria-label={`Your order, ${count} ${count === 1 ? "item" : "items"}`}
+          >
+            <ShoppingBag className="size-[1.1rem]" />
+            <span className="hidden sm:inline">Order</span>
+            <span
+              className={cn(
+                "tabular grid min-w-5 place-items-center rounded-full px-1.5 text-xs leading-5 font-semibold transition",
+                ready && count > 0 ? "bg-ink text-on-brand" : "bg-ink/15 text-on-brand/80",
+              )}
             >
-              <ShoppingBag className="size-[1.1rem]" />
-              <span className="hidden sm:inline">Order</span>
-              <span
-                className={cn(
-                  "tabular grid min-w-5 place-items-center rounded-full px-1.5 text-xs leading-5 font-semibold transition",
-                  ready && count > 0 ? "bg-ink text-on-brand" : "bg-ink/15 text-on-brand/80",
-                )}
-              >
-                {ready ? count : 0}
-              </span>
-            </button>
-          ) : (
-            <a
-              href={whatsappHref(restaurant.orderLinks?.whatsapp || settings.phone)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-4 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
-            >
-              <ShoppingBag className="size-[1.1rem]" />
-              <span className="hidden sm:inline">Order</span>
-            </a>
-          )}
+              {ready ? count : 0}
+            </span>
+          </button>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}

@@ -10,8 +10,6 @@ import { ALLERGEN_LABELS, DIETARY_LABELS } from "@/lib/labels"
 import { MAX_QUANTITY } from "@/lib/checkout-schema"
 import type { Dish } from "@/lib/types"
 import { DishImage } from "./dish-image"
-import { whatsappHref } from "./order-actions"
-import { restaurant } from "@/restaurant.config"
 
 export function DishDialog({
   dish,
@@ -38,9 +36,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
   const category = categories.find((c) => c.id === dish.categoryId)
   const onRequest = dish.priceCents === 0
   const canOrder = dish.available && settings.orderingEnabled && !onRequest
-  const quoteUrl = `https://wa.me/${settings.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-    `Hello ${settings.name}, I would like a quote for ${dish.name}.`,
-  )}`
+  const askUrl = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
 
   return (
@@ -92,12 +88,12 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
           <div className="mt-8 flex items-center gap-3 border-t border-line pt-6 md:mt-auto">
             {onRequest ? (
               <a
-                href={quoteUrl}
+                href={askUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
               >
-                Get a quote on WhatsApp
+                Call to ask
               </a>
             ) : canOrder ? (
               <>
@@ -139,15 +135,10 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
             ) : (
               dish.available ? (
                 <a
-                  href={whatsappHref(
-                    restaurant.orderLinks?.whatsapp || settings.phone,
-                    `Hello ${settings.name}, I would like to order ${dish.name}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#menu"
                   className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
                 >
-                  Order on WhatsApp
+                  See the menu
                 </a>
               ) : (
                 <p className="rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink-soft">

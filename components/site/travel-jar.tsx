@@ -2,17 +2,9 @@
 
 import Image from "next/image"
 import { ArrowUpRight, Luggage } from "lucide-react"
-import { restaurant } from "@/restaurant.config"
-import { useStore } from "@/components/providers/store-provider"
-import { whatsappHref } from "./order-actions"
+import Link from "next/link"
 
 export function TravelJar() {
-  const { settings } = useStore()
-  const order = whatsappHref(
-    restaurant.orderLinks?.whatsapp || settings.phone,
-    "Hello Rockz Waakye, I would like to order an Abrokyire travel pack.",
-  )
-
   return (
     <section id="travel" className="bg-[#111111] text-moss-ink">
       <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-20 sm:px-8 md:py-28 lg:grid-cols-2 lg:gap-20 lg:px-12">
@@ -49,15 +41,13 @@ export function TravelJar() {
               Order a day ahead so it is packed cold and ready
             </li>
           </ul>
-          <a
-            href={order}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#menu"
             className="mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand hover:bg-brand/85"
           >
             Order a travel pack
             <ArrowUpRight className="size-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

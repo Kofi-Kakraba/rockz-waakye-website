@@ -9,8 +9,6 @@ import { formatPrice } from "@/lib/money"
 import { DIETARY_LABELS } from "@/lib/labels"
 import { DIETARY_TAGS, type DietaryTag, type Dish } from "@/lib/types"
 import { DishImage } from "./dish-image"
-import { whatsappHref } from "./order-actions"
-import { restaurant } from "@/restaurant.config"
 import { cn } from "@/lib/utils"
 
 export function MenuSection() {
@@ -82,7 +80,7 @@ export function MenuSection() {
           <p className="max-w-sm text-ink-soft">
             {settings.orderingEnabled
               ? `Order for ${[settings.pickupEnabled && "pickup", settings.deliveryEnabled && "delivery"].filter(Boolean).join(" or ")}. Pay when you collect${settings.deliveryEnabled ? " or on delivery" : ""}.`
-              : "Prices below are in-house. Order by WhatsApp or phone, or use Bolt Food and Glovo for delivery."}
+              : "Prices below are ours — no delivery-app markup, no commission. Order here and collect at the counter."}
           </p>
         </div>
       </div>
@@ -189,13 +187,7 @@ function MenuRow({ dish }: { dish: Dish }) {
   const inCart = lines.find((l) => l.dishId === dish.id)?.quantity ?? 0
   const onRequest = dish.priceCents === 0
   const canOrder = dish.available && settings.orderingEnabled && !onRequest
-  const quoteUrl = `https://wa.me/${settings.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-    `Hello ${settings.name}, I would like a quote for ${dish.name}.`,
-  )}`
-  const orderUrl = whatsappHref(
-    restaurant.orderLinks?.whatsapp || settings.phone,
-    `Hello ${settings.name}, I would like to order ${dish.name}.`,
-  )
+  const askUrl = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
 
   return (
     <li className="relative flex gap-4 border-b border-line py-5 last:border-b-0 sm:gap-5 xl:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
@@ -237,12 +229,12 @@ function MenuRow({ dish }: { dish: Dish }) {
       </button>
       {onRequest ? (
         <a
-          href={quoteUrl}
+          href={askUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="relative mt-1 shrink-0 self-start rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition hover:bg-brand/85"
         >
-          Get a quote
+          Call to ask
         </a>
       ) : canOrder ? (
         <button
@@ -261,15 +253,6 @@ function MenuRow({ dish }: { dish: Dish }) {
             </span>
           ) : null}
         </button>
-      ) : dish.available ? (
-        <a
-          href={orderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative mt-1 shrink-0 self-start rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition hover:bg-brand/85"
-        >
-          Order
-        </a>
       ) : null}
     </li>
   )

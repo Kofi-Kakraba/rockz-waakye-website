@@ -1,18 +1,15 @@
 "use client"
 
+import Link from "next/link"
 import { ArrowUpRight, Clock, MapPin, Phone, Users } from "lucide-react"
 import { restaurant } from "@/restaurant.config"
 import { useStore } from "@/components/providers/store-provider"
-import { whatsappHref } from "./order-actions"
 
 export function Locations() {
   const { settings } = useStore()
   const branches = restaurant.branches ?? []
   if (!branches.length) return null
-  const bulk = whatsappHref(
-    restaurant.orderLinks?.whatsapp || settings.phone,
-    "Hello Rockz Waakye, I would like to enquire about catering.",
-  )
+  const catering = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
 
   return (
     <section id="locations" className="bg-moss text-moss-ink">
@@ -77,14 +74,12 @@ export function Locations() {
                     <ArrowUpRight className="size-4" />
                   </a>
                 ) : null}
-                <a
-                  href={whatsappHref(b.phones[0], `Hello ${settings.name}, I would like to order from the ${b.name} branch.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/#menu"
                   className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-moss-ink ring-1 ring-white/20 hover:bg-white/5"
                 >
-                  WhatsApp this branch
-                </a>
+                  Order from this branch
+                </Link>
               </div>
             </article>
           ))}
@@ -102,12 +97,10 @@ export function Locations() {
             </div>
           </div>
           <a
-            href={bulk}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={catering}
             className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#111111] px-6 text-[0.9375rem] font-medium text-white hover:bg-black"
           >
-            Start an enquiry
+            Call to plan it
             <ArrowUpRight className="size-4" />
           </a>
         </div>

@@ -6,8 +6,6 @@ import { useDishDialog } from "@/components/providers/dish-dialog-provider"
 import { formatPrice } from "@/lib/money"
 import { DishImage } from "./dish-image"
 import { OpenStatus } from "./open-status"
-import { whatsappHref } from "./order-actions"
-import { restaurant } from "@/restaurant.config"
 
 export function Hero() {
   const { settings, dishes } = useStore()
@@ -36,23 +34,17 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={
-                settings.orderingEnabled
-                  ? "#menu"
-                  : whatsappHref(restaurant.orderLinks?.whatsapp || settings.phone)
-              }
-              target={settings.orderingEnabled ? undefined : "_blank"}
-              rel={settings.orderingEnabled ? undefined : "noopener noreferrer"}
+              href="#menu"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
             >
-              {settings.orderingEnabled ? "Start an order" : "Order on WhatsApp"}
+              {settings.orderingEnabled ? "Start an order" : "See the menu"}
               <ArrowUpRight className="size-4" />
             </a>
             <a
-              href="#menu"
+              href="#direct"
               className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/20 transition hover:bg-ink/5"
             >
-              View menu
+              Why order direct
               <ArrowDown className="size-4" />
             </a>
           </div>
@@ -73,7 +65,7 @@ export function Hero() {
               <dd className="mt-1.5 font-medium">
                 {settings.orderingEnabled && fulfillment.length
                   ? fulfillment.join(" & ").replace(/^./, (c) => c.toUpperCase())
-                  : "WhatsApp · Bolt Food · Glovo"}
+                  : "Paused online"}
               </dd>
             </div>
           </dl>

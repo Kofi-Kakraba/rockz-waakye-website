@@ -33,20 +33,21 @@ export const restaurant: RestaurantConfig = {
       sat: { closed: false, open: "00:00", close: "23:59" },
       sun: { closed: false, open: "00:00", close: "06:00" },
     },
-    orderingEnabled: false,
+    orderingEnabled: true,
     pickupEnabled: true,
     deliveryEnabled: false,
     deliveryFeeCents: 0,
     deliveryMinimumCents: 0,
     prepMinutes: 20,
-    deliveryNote: "Delivery runs through Bolt Food and Glovo. Call or WhatsApp for pickup and bulk orders.",
+    deliveryNote:
+      "Order here and collect at the counter. Every order lands with the kitchen, with no app fee on top of the price.",
     heroTitle: "Waakye in banana leaf, served until the sun comes up.",
     heroIntro:
       "Ghanaian waakye wrapped the traditional way, signature travel jars for the flight home, cocktails at the bar and live hiplife sets on weekends. Cantonments and East Legon.",
     storyTitle: "From Rockstone's Office to Rockz Waakye.",
     storyBody:
-      "Rockz Waakye brings together authentic Ghanaian waakye wrapped in traditional banana leaves (and signature travel jars) with vibrant nightlife, live DJs and celebrity hospitality in Accra.\n\nIt started in November 2009 as Rockstone's Office, founded by hiplife pioneer Reggie Rockstone, and was registered independently as RockzWaakye in August 2021.\n\nThe original branch sits on Osu Ave Extension in Cantonments, opposite Afrikiko and near Jubilee House. The East Legon branch on Sunflower Street never closes.\n\nOrder at the counter, send a message, or find us on Bolt Food and Glovo.",
-    instagramUrl: "https://www.instagram.com/rockzwaakye/",
+      "Rockz Waakye brings together authentic Ghanaian waakye wrapped in traditional banana leaves (and signature travel jars) with vibrant nightlife, live DJs and celebrity hospitality in Accra.\n\nIt started in November 2009 as Rockstone's Office, founded by hiplife pioneer Reggie Rockstone, and was registered independently as RockzWaakye in August 2021.\n\nThe original branch sits on Osu Ave Extension in Cantonments, opposite Afrikiko and near Jubilee House. The East Legon branch on Sunflower Street never closes.\n\nOrder here, at the counter, or call the kitchen. Nothing goes through an app in between.",
+    instagramUrl: "",
     brandAccent: "#FFD100",
   },
   theme: {
@@ -87,9 +88,4 @@ export const restaurant: RestaurantConfig = {
       mapUrl: "https://www.google.com/maps/search/?api=1&query=RockzWaakye+East+Legon",
     },
   ],
-  orderLinks: {
-    whatsapp: "233500500501",
-    boltFood: "https://food.bolt.eu/en/137-accra/p/262539-rockzwaakye-east-legon/",
-    glovo: "https://glovoapp.com/gh/en/accra/",
-  },
 }
