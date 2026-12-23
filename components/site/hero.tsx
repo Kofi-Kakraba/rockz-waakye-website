@@ -6,6 +6,8 @@ import { useDishDialog } from "@/components/providers/dish-dialog-provider"
 import { formatPrice } from "@/lib/money"
 import { DishImage } from "./dish-image"
 import { OpenStatus } from "./open-status"
+import { whatsappHref } from "./order-actions"
+import { restaurant } from "@/restaurant.config"
 
 export function Hero() {
   const { settings, dishes } = useStore()
@@ -34,17 +36,23 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="#menu"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
+              href={
+                settings.orderingEnabled
+                  ? "#menu"
+                  : whatsappHref(restaurant.orderLinks?.whatsapp || settings.phone)
+              }
+              target={settings.orderingEnabled ? undefined : "_blank"}
+              rel={settings.orderingEnabled ? undefined : "noopener noreferrer"}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
             >
-              {settings.orderingEnabled ? "Start an order" : "See the menu"}
+              {settings.orderingEnabled ? "Start an order" : "Order on WhatsApp"}
               <ArrowUpRight className="size-4" />
             </a>
             <a
-              href="#plates"
+              href="#menu"
               className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/20 transition hover:bg-ink/5"
             >
-              Tonight&apos;s plates
+              View menu
               <ArrowDown className="size-4" />
             </a>
           </div>
@@ -62,8 +70,10 @@ export function Hero() {
             </div>
             <div>
               <dt className="eyebrow text-ink-soft">Order</dt>
-              <dd className="mt-1.5 font-medium capitalize">
-                {settings.orderingEnabled && fulfillment.length ? fulfillment.join(" & ") : "Paused online"}
+              <dd className="mt-1.5 font-medium">
+                {settings.orderingEnabled && fulfillment.length
+                  ? fulfillment.join(" & ").replace(/^./, (c) => c.toUpperCase())
+                  : "WhatsApp · Bolt Food · Glovo"}
               </dd>
             </div>
           </dl>
@@ -77,14 +87,14 @@ export function Hero() {
                 type="button"
                 onClick={() => openDish(lead.id)}
                 aria-label={`${lead.name}, ${fmt(lead.priceCents)}. View dish`}
-                className="relative block size-full rounded-full"
+                className="relative block size-full overflow-hidden rounded-full"
               >
                 <DishImage
                   src={lead.imageUrl}
                   alt={lead.imageAlt}
                   sizes="(min-width: 1024px) 46rem, 90vw"
                   priority
-                  className="size-full motion-safe:animate-plate-spin"
+                  className="size-full"
                 />
               </button>
               {side[0] ? (

@@ -1,27 +1,26 @@
 import type { RestaurantConfig } from "@/lib/restaurant-config"
 
 /**
- * Rockz Waakye — Reggie Rockstone's waakye kitchen at the Accra Tourist
- * Information Centre.
+ * Rockz Waakye — Reggie Rockstone's waakye and bar.
  *
- * Verified from public listings and news reports: name, address, phone and
- * opening hours. The menu, prices and allergens are still the draft set in
- * lib/seed.ts and need the owner's confirmation before launch.
+ * Brand colours, menu, branches and contacts follow the Rockz Waakye
+ * instruction kit. Contacts and hours are the published ones; the delivery app
+ * prices there run higher than in-house, so the menu shows in-house prices.
  */
 export const restaurant: RestaurantConfig = {
   slug: "rockz-waakye",
   settings: {
     name: "Rockz Waakye",
-    tagline: "Reggie Rockstone's waakye, in the heart of Accra",
+    tagline: "Banana-leaf waakye, all night in Accra",
     description:
-      "Waakye from Reggie Rockstone's kitchen at the Accra Tourist Information Centre: rice and beans with gari, shito, wele, egg and your choice of protein. Open from 7am, and round the clock from Friday to Sunday.",
+      "Rockz Waakye wraps authentic Ghanaian waakye in banana leaves, pours cocktails and plays hiplife until late. Cantonments and East Legon, Accra.",
     logoUrl: null,
     phone: "+233 50 050 0501",
     email: "",
-    addressLine: "Accra Tourist Information Centre, Myohaung St Ext",
+    addressLine: "Osu Ave Extension, opposite Afrikiko",
     city: "Accra",
     postcode: "",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Rockz+Waakye+Accra",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Rockz+Waakye+Cantonments+Accra",
     timezone: "Africa/Accra",
     currency: "GHS",
     locale: "en-GH",
@@ -32,44 +31,65 @@ export const restaurant: RestaurantConfig = {
       thu: { closed: false, open: "07:00", close: "22:00" },
       fri: { closed: false, open: "00:00", close: "23:59" },
       sat: { closed: false, open: "00:00", close: "23:59" },
-      sun: { closed: false, open: "00:00", close: "23:59" },
+      sun: { closed: false, open: "00:00", close: "06:00" },
     },
-    orderingEnabled: true,
+    orderingEnabled: false,
     pickupEnabled: true,
     deliveryEnabled: false,
     deliveryFeeCents: 0,
     deliveryMinimumCents: 0,
     prepMinutes: 20,
-    deliveryNote:
-      "Call or message ahead for large orders and office packs, and we will have them packed and waiting at the counter.",
-    heroTitle: "Waakye, from Reggie Rockstone's kitchen.",
+    deliveryNote: "Delivery runs through Bolt Food and Glovo. Call or WhatsApp for pickup and bulk orders.",
+    heroTitle: "Waakye in banana leaf, served until the sun comes up.",
     heroIntro:
-      "Rice and beans with gari, shito, wele, egg and your choice of protein, served at the Accra Tourist Information Centre in Cantonments. Open from 7am, and round the clock from Friday to Sunday.",
-    storyTitle: "A hiplife legend, a serious pot of waakye.",
+      "Ghanaian waakye wrapped the traditional way, signature travel jars for the flight home, cocktails at the bar and live hiplife sets on weekends. Cantonments and East Legon.",
+    storyTitle: "From Rockstone's Office to Rockz Waakye.",
     storyBody:
-      "Reggie Rockstone is one of the founders of hiplife. Rockz Waakye is what happened when he turned that same attention on waakye: beans cooked down slowly, rice steamed with sorghum leaves for the colour, gari, shito and wele prepared fresh.\n\nThe kitchen sits inside the Accra Tourist Information Centre in Cantonments. It opens at 7am and runs late, and from Friday it does not close again until Monday morning.\n\nThe waakye travels too, packed in glass jars for hotels around the city — a packaging idea that turned heads in 2020 and still keeps the food hot on the way.\n\nOrder at the counter, or call ahead and we will have it ready.",
-    instagramUrl: "",
-    brandAccent: "#B4341F",
+      "Rockz Waakye brings together authentic Ghanaian waakye wrapped in traditional banana leaves (and signature travel jars) with vibrant nightlife, live DJs and celebrity hospitality in Accra.\n\nIt started in November 2009 as Rockstone's Office, founded by hiplife pioneer Reggie Rockstone, and was registered independently as RockzWaakye in August 2021.\n\nThe original branch sits on Osu Ave Extension in Cantonments, opposite Afrikiko and near Jubilee House. The East Legon branch on Sunflower Street never closes.\n\nOrder at the counter, send a message, or find us on Bolt Food and Glovo.",
+    instagramUrl: "https://www.instagram.com/rockzwaakye/",
+    brandAccent: "#FFD100",
   },
   theme: {
-    dark: "#241410",
-    darkInk: "#F6ECE2",
+    dark: "#111111",
+    darkInk: "#F5F5F0",
+    leaf: "#1E6B3A",
   },
   fonts: "editorial",
   images: {
-    // Storefront photo from the business's Google listing; replace with the
-    // owner's own photography when it arrives.
     story: [
       {
-        src: "/images/rockz-storefront.jpg",
-        alt: "The yellow Rockz Waakye storefront at the Accra Tourist Information Centre",
+        src: "/images/rockz/hero-waakye.jpg",
+        alt: "Waakye served in a banana leaf with boiled egg and shito at Rockz Waakye",
       },
     ],
-    og: { url: "/images/rockz-storefront.jpg", width: 1600, height: 1200 },
+    og: { url: "/images/rockz/hero-waakye.jpg", width: 828, height: 516 },
   },
   storyStats: [
-    { value: "7am", label: "first pot, Monday to Thursday" },
-    { value: "24h", label: "Friday through Sunday" },
-    { value: "2023", label: "flagship opened at the centre" },
+    { value: "2009", label: "opened as Rockstone's Office" },
+    { value: "2021", label: "registered as RockzWaakye" },
+    { value: "24h", label: "weekends in East Legon" },
   ],
+  branches: [
+    {
+      name: "Cantonments — Flagship",
+      address: "Osu Ave Extension",
+      landmark: "Opposite Afrikiko, near Jubilee House",
+      hours: "Mon–Thu 7:00–22:00 · Fri–Sat 24 hours · Sun 00:00–06:00",
+      phones: ["050 050 0501", "024 449 6969"],
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Rockz+Waakye+Cantonments+Accra",
+    },
+    {
+      name: "East Legon",
+      address: "Sunflower Street, East Legon",
+      plusCode: "JVQ2+29R",
+      hours: "Open 24 hours, every day",
+      phones: ["056 069 2942", "026 110 3749"],
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=RockzWaakye+East+Legon",
+    },
+  ],
+  orderLinks: {
+    whatsapp: "233500500501",
+    boltFood: "https://food.bolt.eu/en/137-accra/p/262539-rockzwaakye-east-legon/",
+    glovo: "https://glovoapp.com/gh/en/accra/",
+  },
 }

@@ -541,7 +541,7 @@ export function CheckoutView() {
             <button
               type="submit"
               disabled={blocked}
-              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85 disabled:opacity-40 lg:flex"
+              className="mt-5 hidden h-13 w-full items-center justify-center gap-2 rounded-full bg-brand text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85 disabled:opacity-40 lg:flex"
             >
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {mode === "demo" ? "Place demo order" : "Place order"} · {fmt(total)}

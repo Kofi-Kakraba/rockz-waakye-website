@@ -10,6 +10,8 @@ import { ALLERGEN_LABELS, DIETARY_LABELS } from "@/lib/labels"
 import { MAX_QUANTITY } from "@/lib/checkout-schema"
 import type { Dish } from "@/lib/types"
 import { DishImage } from "./dish-image"
+import { whatsappHref } from "./order-actions"
+import { restaurant } from "@/restaurant.config"
 
 export function DishDialog({
   dish,
@@ -93,7 +95,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                 href={quoteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
+                className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
               >
                 Get a quote on WhatsApp
               </a>
@@ -128,16 +130,30 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                     add(dish, qty)
                     onDone()
                   }}
-                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-brand/85"
+                  className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
                 >
                   <span>Add to order</span>
                   <span>{fmt(dish.priceCents * qty)}</span>
                 </button>
               </>
             ) : (
-              <p className="rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink-soft">
-                {dish.available ? "Online ordering is paused right now." : "Sold out tonight — back soon."}
-              </p>
+              dish.available ? (
+                <a
+                  href={whatsappHref(
+                    restaurant.orderLinks?.whatsapp || settings.phone,
+                    `Hello ${settings.name}, I would like to order ${dish.name}.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-on-brand transition hover:bg-brand/85"
+                >
+                  Order on WhatsApp
+                </a>
+              ) : (
+                <p className="rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink-soft">
+                  Sold out tonight — back soon.
+                </p>
+              )
             )}
           </div>
         </div>

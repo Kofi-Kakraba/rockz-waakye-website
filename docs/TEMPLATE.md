@@ -16,7 +16,14 @@ hosting project and (when ordering goes live) its own Supabase project.
 | Font pair (`editorial`, `classic`, `modern`) | `restaurant.config.ts` → `fonts` |
 | Logo, story photos, social preview image | `public/images/` + `restaurant.config.ts` → `images` |
 | Three story facts | `restaurant.config.ts` → `storyStats` |
+| Branch addresses, hours and phones for the Locations section | `restaurant.config.ts` → `branches` |
+| Call, WhatsApp and delivery-app links (used when online checkout is off) | `restaurant.config.ts` → `orderLinks` |
+| Second accent colour for tags and badges | `restaurant.config.ts` → `theme.leaf` |
 | Demo menu (also the sample menu imported into Supabase) | `lib/seed.ts` |
+
+Buttons filled with `--brand` take their text colour from `--on-brand`, which
+is derived from the brand colour's luminance, so a light accent such as yellow
+gets black text without extra styling.
 
 Everything else — layout, cart, checkout, order pricing, the `/admin`
 dashboard, Supabase migrations — is shared and should not need edits.

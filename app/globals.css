@@ -29,6 +29,8 @@
   --color-brand: var(--brand);
   --color-moss: var(--moss);
   --color-moss-ink: var(--moss-ink);
+  --color-leaf: var(--leaf);
+  --color-on-brand: var(--on-brand);
 
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -112,6 +114,8 @@
   --ink-soft: #5d584f;
   --line: rgb(29 28 25 / 0.12);
   --brand: #d90304;
+  --on-brand: #ffffff;
+  --leaf: #005a00;
   --moss: #005a00;
   --moss-ink: #f4f8ef;
 
@@ -122,7 +126,7 @@
   --popover: var(--paper);
   --popover-foreground: var(--ink);
   --primary: var(--brand);
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--on-brand);
   --secondary: #f6eee8;
   --secondary-foreground: var(--ink);
   --muted: #f4ece6;

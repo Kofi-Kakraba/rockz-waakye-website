@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useStore } from "@/components/providers/store-provider"
-import { isHexColour } from "@/lib/restaurant-config"
+import { isHexColour, readableOn } from "@/lib/restaurant-config"
 import { restaurant } from "@/restaurant.config"
 
 /**
@@ -16,6 +16,7 @@ export function BrandStyle() {
 
   useEffect(() => {
     document.documentElement.style.setProperty("--brand", color)
+    document.documentElement.style.setProperty("--on-brand", readableOn(color))
   }, [color])
 
   return null

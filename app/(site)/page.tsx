@@ -1,8 +1,10 @@
 import { Hero } from "@/components/site/hero"
 import { Showcase } from "@/components/site/showcase"
 import { MenuSection } from "@/components/site/menu-section"
+import { TravelJar } from "@/components/site/travel-jar"
+import { Nightlife } from "@/components/site/nightlife"
+import { Locations } from "@/components/site/locations"
 import { Story } from "@/components/site/story"
-import { Visit } from "@/components/site/visit"
 
 export default function HomePage() {
   return (
@@ -10,8 +12,10 @@ export default function HomePage() {
       <Hero />
       <Showcase />
       <MenuSection />
+      <TravelJar />
+      <Nightlife />
+      <Locations />
       <Story />
-      <Visit />
     </>
   )
 }
