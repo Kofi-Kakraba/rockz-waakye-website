@@ -90,3 +90,27 @@ When a user asks you to connect Supabase:
 - Never run `supabase db reset`, `supabase migration repair`, or anything that deletes data. Never use `--reveal`, and never ask for or handle a password or the Secret key. Owner accounts are created by the user with `npm run setup` in their own terminal.
 - Don't write new SQL or change the schema; the setup is `supabase/migrations`, nothing else.
 - Finish with `npm run setup -- --check`, and tell the user which values to add to Hostinger (it prints them), that the Secret key comes from **Project Settings → API Keys**, and to redeploy.
+
+## Deploying on Vercel instead of Hostinger
+
+The site is a standard Next.js app, so Vercel can build it with no
+configuration file.
+
+1. **Import the repository.** In Vercel, **Add New → Project**, pick
+   `rockz-waakye-website`, and leave the framework preset on **Next.js**. Build
+   command, output directory and Node version all come from the defaults
+   (`npm run build`).
+2. **Demo Mode needs no environment variables.** Deploy as it is and the site
+   runs on the seeded menu, taking demo orders into the visitor's browser.
+3. **Set `NEXT_PUBLIC_SITE_URL`** once you know the address (`Settings →
+   Environment Variables`, then redeploy). It is used for metadata and absolute
+   links, so set it to the `*.vercel.app` address now and to the custom domain
+   later.
+4. **Real orders** follow the same Supabase steps above, with one difference:
+   the Secret key must never carry the `NEXT_PUBLIC_` prefix, and Vercel only
+   applies an environment change after a redeploy.
+5. **Leave `TRUSTED_PROXY` unset on Vercel.** It is written for the Hostinger
+   CDN hop; on Vercel the per-connection order limit stays off, while the
+   site-wide limit and duplicate protection still apply.
+6. **Custom domain:** add it under `Settings → Domains` and point the DNS
+   record where Vercel asks. Update `NEXT_PUBLIC_SITE_URL` afterwards.
