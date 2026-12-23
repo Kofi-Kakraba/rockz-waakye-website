@@ -84,6 +84,14 @@ the menu. This is the same result as Option 1, without the prompts.
 - [ ] Test a pickup and a delivery order end to end
 - [ ] Test on a phone
 
+### Photos are referenced, not discovered
+
+A file in `public/images/` does nothing on its own. A dish shows a photo only
+when its `imageUrl` in `lib/seed.ts` names that file, and the logo only when
+`restaurant.config.ts` sets `logoUrl`. Dropping the pictures into the folder
+and pushing changes nothing visible; the commit that names them is the one
+that matters, and it needs its own deploy.
+
 ## Going live
 
 Each restaurant gets its own Supabase project and its own environment
