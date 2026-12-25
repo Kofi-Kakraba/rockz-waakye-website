@@ -14,7 +14,7 @@ export const restaurant: RestaurantConfig = {
     tagline: "Banana-leaf waakye, all night in Accra",
     description:
       "Rockz Waakye wraps authentic Ghanaian waakye in banana leaves, pours cocktails and plays hiplife until late. Cantonments and East Legon, Accra.",
-    logoUrl: "/images/rockz/logo.png",
+    logoUrl: "/images/rockz/logo-round.png",
     phone: "+233 50 050 0501",
     email: "",
     addressLine: "Osu Ave Extension, opposite Afrikiko",
