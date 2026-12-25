@@ -7,6 +7,7 @@ import { ExternalLink, LayoutGrid, Loader2, LogOut, ReceiptText, RotateCcw, Sett
 import { signOut } from "@/app/admin/actions"
 import { useAdmin } from "./admin-provider"
 import { cn } from "@/lib/utils"
+import { Wordmark } from "@/components/wordmark"
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutGrid },
@@ -26,8 +27,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside className="sticky top-0 hidden h-svh flex-col border-r border-line bg-paper px-4 py-5 lg:flex">
         <Link href="/admin" className="px-2">
-          <span className="font-display text-2xl italic">{data?.settings.name ?? "Restaurant"}</span>
-          <span className="eyebrow mt-1 block text-ink-soft">Kitchen dashboard</span>
+          {data?.settings ? (
+            <Wordmark settings={data.settings} compact className="h-16 w-24" />
+          ) : (
+            <span className="font-display text-2xl italic">Restaurant</span>
+          )}
+          <span className="eyebrow mt-2 block text-ink-soft">Kitchen dashboard</span>
         </Link>
         <nav aria-label="Dashboard" className="mt-8 flex flex-col gap-1">
           {NAV.map((n) => (
@@ -96,7 +101,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
         {/* Mobile top bar */}
         <div className="flex h-14 items-center justify-between border-b border-line bg-paper px-4 lg:hidden">
-          <span className="font-display text-xl italic">{data?.settings.name ?? "Dashboard"}</span>
+          {data?.settings ? (
+            <Wordmark settings={data.settings} compact className="h-11 w-20" />
+          ) : (
+            <span className="font-display text-xl italic">Dashboard</span>
+          )}
           <div className="flex items-center gap-1">
             <a href="/" target="_blank" className="grid size-10 place-items-center rounded-full text-ink-soft" aria-label="View website">
               <ExternalLink className="size-4" />

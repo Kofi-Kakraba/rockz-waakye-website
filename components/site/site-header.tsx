@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Menu, ShoppingBag, X } from "lucide-react"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
@@ -9,6 +8,7 @@ import { useCart } from "@/components/providers/cart-provider"
 import { useStore } from "@/components/providers/store-provider"
 import { OpenStatus } from "./open-status"
 import { cn } from "@/lib/utils"
+import { Wordmark } from "@/components/wordmark"
 
 const LINKS = [
   { href: "/#menu", label: "Menu" },
@@ -17,39 +17,9 @@ const LINKS = [
   { href: "/#story", label: "Story" },
 ]
 
-export function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
-  const { settings } = useStore()
-  if (settings.logoUrl) {
-    return (
-      <span className={cn("relative block", compact ? "h-10 w-16" : "h-20 w-20 md:h-28 md:w-36", className)}>
-        <Image
-          src={settings.logoUrl}
-          alt={settings.name}
-          fill
-          sizes={compact ? "64px" : "(min-width: 768px) 144px, 80px"}
-          unoptimized={settings.logoUrl.startsWith("data:")}
-          className="object-contain object-left"
-        />
-      </span>
-    )
-  }
-  return (
-    <span
-      className={cn(
-        "font-display leading-none font-[460] tracking-[-0.02em] italic",
-        "whitespace-nowrap",
-        compact ? "text-2xl" : "text-[1.6rem] sm:text-3xl md:text-4xl",
-        className,
-      )}
-    >
-      {settings.name}
-    </span>
-  )
-}
-
 export function SiteHeader() {
   const { count, setOpen, ready } = useCart()
-  const { mode } = useStore()
+  const { mode, settings } = useStore()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -69,7 +39,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-24 max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-8 md:h-32 lg:px-12">
         <Link href="/" className="-my-2 py-2 text-ink" aria-label="Home">
-          <Wordmark />
+          <Wordmark settings={settings} />
         </Link>
         {mode === "demo" ? (
           <Link
@@ -127,7 +97,7 @@ export function SiteHeader() {
         <SheetContent side="top" showCloseButton={false} className="border-0 bg-bone px-4 pt-3 pb-8">
           <div className="flex h-12 items-center justify-between">
             <SheetTitle className="text-ink">
-              <Wordmark compact />
+              <Wordmark settings={settings} compact />
             </SheetTitle>
             <SheetClose
               render={<button type="button" className="grid size-11 place-items-center rounded-full ring-1 ring-ink/15" />}
